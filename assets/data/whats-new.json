@@ -1,0 +1,134 @@
+[
+  {
+    "version": "9.1",
+    "name": "eiréné",
+    "base": "Android 17 QPR2",
+    "banner": "banner-9.1.png",
+    "screens": [
+      {
+        "title": "One UI Split Quick Settings",
+        "text": "Notifications on the left side, One UI Quick Settings on the right.",
+        "image": "assets/img/features/qs-oneui-split-wide.webp",
+        "size": "wide"
+      },
+      {
+        "title": "New Settings home",
+        "text": "Battery and storage at a glance, right at the top.",
+        "image": "assets/img/features/settings.webp",
+        "size": "half"
+      },
+      {
+        "title": "New update screen",
+        "text": "Your version, the changelog and your maintainer in one place.",
+        "image": "assets/img/features/update.webp",
+        "size": "half"
+      },
+      {
+        "title": "Stock Quick Settings",
+        "text": "The clean Android panel, all in one place.",
+        "image": "assets/img/features/qs-aosp.webp",
+        "size": "half"
+      },
+      {
+        "title": "Stock with Split",
+        "text": "Notifications on the left side, Quick Settings on the right.",
+        "image": "assets/img/features/qs-aosp-split.webp",
+        "size": "half"
+      }
+    ],
+    "changelog": "",
+    "note": "This is not the full list. RisingOS 9.1 has many other features that are not shown here."
+  },
+  {
+    "version": "9",
+    "name": "elefthería",
+    "base": "Android 17",
+    "banner": "banner-9.0.png",
+    "screens": [
+      {
+        "title": "Lunaris Bar",
+        "text": "Music, calls, charging and timers live around the camera. Tap to open the full player.",
+        "image": "assets/img/features/lunaris-bar.webp",
+        "size": "wide"
+      },
+      {
+        "title": "Sandbox",
+        "text": "Lock, hide or isolate the apps you choose.",
+        "image": "assets/img/features/sandbox.webp",
+        "size": "half"
+      },
+      {
+        "title": "Stacks",
+        "text": "Lock screen notifications sorted by app.",
+        "image": "assets/img/features/stacks.webp",
+        "size": "half"
+      },
+      {
+        "title": "One UI Quick Settings",
+        "text": "Round tiles, plus a box that opens to show more.",
+        "image": "assets/img/features/qs-oneui.webp",
+        "size": "third"
+      },
+      {
+        "title": "Pie controls",
+        "text": "Hold a screen edge to open shortcuts and apps.",
+        "image": "assets/img/features/pie-controls.webp",
+        "size": "third"
+      },
+      {
+        "title": "Camera ring",
+        "text": "Downloads, battery and music around the camera.",
+        "image": "assets/img/features/camera-ring.webp",
+        "size": "third"
+      },
+      {
+        "title": "Power menu",
+        "text": "A new look, with tiles you can move around.",
+        "image": "assets/img/features/power-menu.webp",
+        "size": "half"
+      },
+      {
+        "title": "Tile styles",
+        "text": "Pick the shape, colors and glow of Quick Settings.",
+        "image": "assets/img/features/tiles.webp",
+        "size": "half"
+      }
+    ],
+    "changelog": "",
+    "note": "This is not the full list. RisingOS 9 has many other features that are not shown here."
+  },
+  {
+    "version": "8.1",
+    "name": "Arete",
+    "base": "Android 16",
+    "banner": "banner-8.1.png",
+    "screens": [
+      {
+        "title": "Always-on wallpaper",
+        "text": "Your wallpaper stays on the always-on display.",
+        "image": "assets/img/features/aod-wallpaper.webp",
+        "size": "wide"
+      }
+    ],
+    "changelog": "https://github.com/RisingOS-Revived/risingOS_changelogs/blob/7915dceacc119c21e57bef5d72ca536015b7e76b/README.md",
+    "note": "",
+    "banner_position": "bottom"
+  },
+  {
+    "version": "8.0",
+    "name": "Zorya",
+    "base": "Android 16",
+    "banner": "banner-8.0.png",
+    "screens": [
+      {
+        "title": "Pop-up view",
+        "text": "Open your apps in floating windows.",
+        "image": "assets/img/features/popup-view.webp",
+        "size": "wide"
+      }
+    ],
+    "changelog": "https://github.com/RisingOS-Revived/risingOS_changelogs/blob/905f73963e14d6895bbae1b8f2b6c38acf2570f2/README.md",
+    "note": "",
+    "banner_position": "bottom"
+  }
+]

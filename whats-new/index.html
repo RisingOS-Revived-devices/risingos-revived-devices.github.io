@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What's New | RisingOS</title>
+  <meta name="description" content="What each RisingOS version brings, with the screens of the new features.">
+  <meta name="theme-color" content="#000000">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch {}</script>
+  <link rel="icon" href="../assets/img/tab-logo.png">
+  <link rel="apple-touch-icon" href="../assets/img/tab-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@10..60,400..700,100&display=swap">
+  <link rel="stylesheet" href="../assets/css/rising.css">
+  <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
+</head>
+<body data-page="whats-new">
+
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="../"><svg width="26" height="30"><use href="../assets/img/icons.svg#logo"/></svg>RisingOS</a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme"><svg width="24" height="24"><use href="../assets/img/icons.svg#sun"/></svg><svg width="24" height="24"><use href="../assets/img/icons.svg#moon"/></svg></button>
+      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+      <nav class="menu" id="menu" aria-label="Site">
+        <a href="../#features">Features</a>
+        <a href="../#new" aria-current="true">What's new</a>
+        <a href="../#statistics">Statistics</a>
+        <a href="../#team">Team</a>
+        <a href="../#faq">FAQ</a>
+        <a class="btn" href="../devices/"><svg width="20" height="20"><use href="../assets/img/icons.svg#download"/></svg>Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page" id="main">
+    <div class="container">
+      <h1>What's <span class="tint tint-rose">new</span></h1>
+      <div id="releases"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="logo"><svg width="34" height="40"><use href="../assets/img/icons.svg#logo"/></svg>RisingOS</p>
+          <p class="lead">A refined Android experience built around performance, customization, and stability.</p>
+        </div>
+        <nav aria-label="Links">
+          <a href="https://t.me/RisingOSRevived"><svg width="22" height="22"><use href="../assets/img/icons.svg#telegram"/></svg>Telegram</a>
+          <a href="https://github.com/RisingOS-Revived"><svg width="22" height="22"><use href="../assets/img/icons.svg#github"/></svg>GitHub</a>
+          <a href="https://sourceforge.net/projects/risingos-revived/files/"><svg width="22" height="22"><use href="../assets/img/icons.svg#sourceforge"/></svg>SourceForge</a>
+        </nav>
+      </div>
+      <nav class="legal-links" aria-label="Legal"><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms of Use</a></nav>
+      <p class="copyright">© 2026 RisingOS. Built for the Android community.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/rising.js"></script>
+</body>
+</html>

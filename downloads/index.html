@@ -1,197 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3689535741466991" crossorigin="anonymous"></script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RisingOS Downloads</title>
-  <meta name="description" content="Download RisingOS Revived builds, verify checksums, and access guides for your device.">
-
-  <link href="../assets/img/tab-logo.png" rel="icon">
-  <link href="../assets/img/tab-logo.png" rel="apple-touch-icon">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="../assets/vendor/lenis/lenis.css" rel="stylesheet">
-  <link href="../assets/css/main.css" rel="stylesheet">
-  <link href="../assets/css/rising.css" rel="stylesheet">
-  <link href="../assets/css/rising-downloads.css" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Downloads | RisingOS</title>
+  <meta name="description" content="Download RisingOS builds, verify checksums, and access guides for your device.">
+  <meta name="theme-color" content="#000000">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch {}</script>
+  <link rel="icon" href="../assets/img/tab-logo.png">
+  <link rel="apple-touch-icon" href="../assets/img/tab-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@10..60,400..700,100&display=swap">
+  <link rel="stylesheet" href="../assets/css/rising.css">
+  <link rel="stylesheet" href="../assets/css/rising-downloads.css">
+  <link rel="preload" href="../devices.json" as="fetch" crossorigin>
+  <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
 </head>
-<body class="downloads-page index-page">
+<body data-page="downloads">
 
-  <header id="header" class="header d-flex align-items-center fixed-top">
-    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
-      <a href="/" class="logo d-flex align-items-center">
-        <h4 class="sitename">RisingOS Revived</h4>
-        <img src="../assets/img/risingOS_logo.png" alt="">
-      </a>
-      <nav id="navmenu" class="navmenu">
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/devices/">Devices</a></li>
-          <li><a id="whats-new" href="#">What's New?</a></li>
-          <li><a href="https://github.com/RisingOS-Revived/official_devices/issues/new?template=form.md">Maintainership</a></li>
-        </ul>
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="../"><svg width="26" height="30"><use href="../assets/img/icons.svg#logo"/></svg>RisingOS</a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme"><svg width="24" height="24"><use href="../assets/img/icons.svg#sun"/></svg><svg width="24" height="24"><use href="../assets/img/icons.svg#moon"/></svg></button>
+      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+      <nav class="menu" id="menu" aria-label="Site">
+        <a href="../#features">Features</a>
+        <a href="../#new">What's new</a>
+        <a href="../#statistics">Statistics</a>
+        <a href="../#team">Team</a>
+        <a href="../#faq">FAQ</a>
+        <a class="btn" href="../devices/" aria-current="true"><svg width="20" height="20"><use href="../assets/img/icons.svg#download"/></svg>Download</a>
       </nav>
-      <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Open menu"></button>
     </div>
   </header>
 
-  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden aria-hidden="true"></div>
-  <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-hidden="true" data-lenis-prevent></nav>
+  <main class="page downloads-page" id="download-page"></main>
 
-  <div id="disclaimerModal" class="downloads-modal">
-    <div class="downloads-modal-card" data-lenis-prevent>
-      <h2 class="downloads-modal-title">Disclaimer</h2>
-      <p class="downloads-modal-text">
-        By downloading and installing RisingOS, you acknowledge the risks involved in modifying your device's software.
-        We are not responsible for any damage to your device or loss of data. Please back up your data before proceeding.
-      </p>
-      <button type="button" class="downloads-modal-btn">I Understand</button>
-    </div>
-  </div>
-
-  <div id="whats-new-modal" class="downloads-modal">
-    <div class="downloads-modal-card" data-lenis-prevent>
-      <button type="button" id="close-modal" class="downloads-modal-close" aria-label="Close">&times;</button>
-      <h2 class="downloads-modal-title">Source Changelogs</h2>
-      <div id="changelog-content" class="downloads-modal-text" style="white-space: pre-wrap;"></div>
-    </div>
-  </div>
-
-  <main class="downloads-main">
-    <div id="error-container"></div>
-
-    <div id="variant-selector" class="downloads-variant-panel is-hidden">
-      <p class="downloads-variant-title">Select Build Variant</p>
-      <div id="variant-buttons" class="downloads-variant-buttons"></div>
-    </div>
-
-    <section id="card" class="downloads-panel is-hidden">
-      <div class="downloads-hero">
-        <div class="downloads-hero-main">
-          <p class="downloads-eyebrow">Official Build</p>
-          <div class="downloads-device-line">
-            <span id="device-brand">-</span>
-            <span>·</span>
-            <span id="device-name">-</span>
-          </div>
-          <p class="downloads-eyebrow">Device Codename</p>
-          <h1 class="downloads-codename" id="device-codename">Loading...</h1>
-        </div>
-
-        <div class="downloads-maintainer">
-          <img id="maintainer-image" class="downloads-maintainer-avatar" alt="Maintainer">
-          <div class="downloads-maintainer-meta">
-            <p class="downloads-maintainer-label">Maintained by</p>
-            <p class="downloads-maintainer-name" id="maintainer">-</p>
-            <a href="#" id="telegram-link" class="downloads-social-link" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
-              <i class="bi bi-telegram"></i>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="downloads-info-grid">
-        <div class="downloads-info-item">
-          <div class="downloads-info-label">RisingOS Version</div>
-          <div class="downloads-info-value" id="android-version">-</div>
-        </div>
-        <div class="downloads-info-item">
-          <div class="downloads-info-label">Build Type</div>
-          <div class="downloads-info-value" id="build-type">-</div>
-        </div>
-        <div class="downloads-info-item">
-          <div class="downloads-info-label">Build Date</div>
-          <div class="downloads-info-value" id="build-date">-</div>
-        </div>
-        <div class="downloads-info-item">
-          <div class="downloads-info-label">File Size</div>
-          <div class="downloads-info-value" id="file-size">-</div>
-        </div>
-        <div class="downloads-info-item">
-          <div class="downloads-info-label">Downloads</div>
-          <div class="downloads-info-value" id="download-count">-</div>
-        </div>
-      </div>
-
-      <div class="downloads-actions-primary">
-        <a id="download-link" class="downloads-download-btn" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-download"></i>
-          Download Build
-        </a>
-        <a id="download-link-alt" class="downloads-download-btn downloads-download-btn--alt is-hidden" target="_blank" rel="noopener noreferrer" aria-label="Alternative download">
-          <i class="bi bi-box-arrow-up-right"></i>
-          Alternative Download
-        </a>
-      </div>
-
-      <div class="downloads-hash-panel">
-        <h2 class="downloads-hash-title">Verify Checksums</h2>
-        <div class="downloads-hash-row">
-          <span class="downloads-hash-label">MD5</span>
-          <code class="downloads-hash-value" id="md5-hash">-</code>
-          <button type="button" class="downloads-copy-btn" data-copy-target="md5-hash">Copy</button>
-        </div>
-        <div class="downloads-hash-row">
-          <span class="downloads-hash-label">SHA256</span>
-          <code class="downloads-hash-value" id="sha256-hash">-</code>
-          <button type="button" class="downloads-copy-btn" data-copy-target="sha256-hash">Copy</button>
-        </div>
-      </div>
-
-      <div class="downloads-action-grid">
-        <a id="guide-link" class="downloads-action-btn" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-github"></i> Guide
-        </a>
-        <a id="previous-builds" class="downloads-action-btn" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-clock-history"></i> Previous Builds
-        </a>
-        <a id="recovery-link" class="downloads-action-btn" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-tools"></i> Recovery
-        </a>
-        <a id="paypal-link" class="downloads-action-btn" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-heart"></i> Support
-        </a>
-        <a id="device-changelog" class="downloads-action-btn" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-file-text"></i> Changelog
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <footer id="footer" class="footer dark-background" aria-label="Site footer">
+  <footer class="footer">
     <div class="container">
-      <div class="row g-4 align-items-center text-center text-md-start">
-        <div class="col-md-8">
-          <div class="d-flex flex-column flex-md-row align-items-center align-items-md-start gap-3">
-            <img src="../assets/img/risingOS_logo.png" width="48" height="48" alt="RisingOS Revived logo">
-            <div>
-              <h3 class="sitename mb-2" style="font-size: 1.5rem;">RisingOS Revived</h3>
-              <p class="mb-0" style="font-style: normal; line-height: 1.65;">Download official builds and verify checksums before flashing.</p>
-            </div>
-          </div>
+      <div class="footer-top">
+        <div>
+          <p class="logo"><svg width="34" height="40"><use href="../assets/img/icons.svg#logo"/></svg>RisingOS</p>
+          <p class="lead">A refined Android experience built around performance, customization, and stability.</p>
         </div>
-        <div class="col-md-4">
-          <div class="social-links d-flex justify-content-center justify-content-md-end mb-0">
-            <a href="https://t.me/RisingOSRevived" aria-label="Join RisingOS Revived on Telegram" target="_blank" rel="noopener noreferrer"><i class="bi bi-telegram"></i></a>
-            <a href="https://github.com/RisingOS-Revived" aria-label="View RisingOS Revived on GitHub" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i></a>
-          </div>
-        </div>
+        <nav aria-label="Links">
+          <a href="https://t.me/RisingOSRevived"><svg width="22" height="22"><use href="../assets/img/icons.svg#telegram"/></svg>Telegram</a>
+          <a href="https://github.com/RisingOS-Revived"><svg width="22" height="22"><use href="../assets/img/icons.svg#github"/></svg>GitHub</a>
+          <a href="https://sourceforge.net/projects/risingos-revived/files/"><svg width="22" height="22"><use href="../assets/img/icons.svg#sourceforge"/></svg>SourceForge</a>
+        </nav>
       </div>
-      <div class="copyright d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 mt-4 pt-3">
-        <span>&copy; 2026 RisingOS Revived. All rights reserved.</span>
-        <span class="small">Built for the Android community.</span>
-      </div>
+      <nav class="legal-links" aria-label="Legal"><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms of Use</a></nav>
+      <p class="copyright">© 2026 RisingOS. Built for the Android community.</p>
     </div>
   </footer>
 
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-  <div id="preloader"></div>
-
-  <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="../assets/vendor/lenis/lenis.min.js"></script>
-  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/rising.js"></script>
   <script src="../assets/js/rising-downloads.js"></script>
 </body>
 </html>

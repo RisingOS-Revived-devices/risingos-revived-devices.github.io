@@ -1,767 +1,160 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3689535741466991"
-    crossorigin="anonymous"></script>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>RisingOS Revived</title>
-  <meta name="description" content="">
-  <meta name="keywords" content="">
-
-  <!-- Favicons -->
-  <link href="assets/img/tab-logo.png" rel="icon">
-  <link href="assets/img/tab-logo.png" rel="apple-touch-icon">
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/lenis/lenis.css" rel="stylesheet">
-
-  <!-- Main CSS File -->
-  <link href="assets/css/main.css" rel="stylesheet">
-  <!-- Rising CSS File -->
-  <link href="assets/css/rising.css" rel="stylesheet">
-
-  <style>
-    body {
-        font-family: 'Poppins', sans-serif;
-    }
-    h2, h3, p {
-        font-family: 'Poppins', sans-serif;
-        margin: 0;
-    }
-    .section-title,
-    .screenshot-header {
-        font-weight: 700;
-    }
-    .badge-container {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-wrap: wrap;
-        margin: 20px 0;
-    }
-    .sf-root {
-        margin: 0 10px; /* Space between badges */
-        transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .sf-root:hover {
-        transform: scale(1.05); /* Slightly enlarge on hover */
-        box-shadow: 0 0 10px rgba(0, 255, 0, 0.5); /* Glowing effect */
-    }
-
-    @keyframes gradientAnimation {
-        0% {
-            background-position: 0%;
-        }
-        100% {
-            background-position: 100%;
-        }
-    }
-    .btn-success {
-        transition: background-color 0.3s ease, transform 0.3s ease;
-    }
-    .btn-success:hover {
-        background-color: #28a745;
-        transform: scale(1.05);
-    }
-    .collapse {
-        transition: all 0.3s ease-in-out;
-    }
-    .collapse:not(.show) {
-        display: none;
-    }
-    .collapsing {
-        height: 0;
-        overflow: hidden;
-        transition: height 0.3s ease;
-    }
-
-    .header-divider {
-        height: 7px; /* Height of the divider */
-        background: linear-gradient(90deg, green, #073d00); /* Gradient color */
-        width: 5%; /* Adjusted width for better appearance */
-        margin: 20px auto; /* Center the divider */
-        border-radius: 5px; /* Rounded corners */
-        animation: expand 1s forwards; /* Animation */
-    }
-
-    @keyframes expand {
-        from {
-            width: 0%; /* Start from 0% width */
-        }
-        to {
-            width: 10%; /* End at 50% width */
-        }
-    }
-  </style>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RisingOS</title>
+  <meta name="description" content="RisingOS is a powerful, customizable, and refined Android experience for people who want more control over their device.">
+  <meta name="theme-color" content="#000000">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch {}</script>
+  <link rel="icon" href="assets/img/tab-logo.png">
+  <link rel="apple-touch-icon" href="assets/img/tab-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@10..60,400..700,100&display=swap">
+  <link rel="stylesheet" href="assets/css/rising.css">
+  <link rel="preload" href="devices.json" as="fetch" crossorigin>
+  <link rel="preload" href="core-team.json" as="fetch" crossorigin>
+  <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
 </head>
+<body data-page="home">
 
-<body class="index-page">
-
-  <header id="header" class="header d-flex align-items-center fixed-top">
-    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
-
-      <a href="index.html" class="logo d-flex align-items-center">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <h4 class="sitename">RisingOS Revived</h4>
-        <img src="assets/img/risingOS_logo.png" alt="">
-      </a>
-
-      <nav id="navmenu" class="navmenu">
-        <ul>
-          <li><a href="index.html" class="active">Home</a></li>
-          <li><a id="whats-new" href="#">What's New?</a></li>
-          <li><a href="https://github.com/RisingOS-Revived/official_devices/issues/new?template=form.md">Maintainership</a></li>
-          <li><a href="#statistics">Statistics</a></li>
-          <li><a href="#screenshot-grid">Screenshots</a></li>
-          <li><a href="#faq">FAQs</a></li>
-        </ul>
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="./"><svg width="26" height="30"><use href="assets/img/icons.svg#logo"/></svg>RisingOS</a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme"><svg width="24" height="24"><use href="assets/img/icons.svg#sun"/></svg><svg width="24" height="24"><use href="assets/img/icons.svg#moon"/></svg></button>
+      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+      <nav class="menu" id="menu" aria-label="Site">
+        <a href="#features">Features</a>
+        <a href="#new">What's new</a>
+        <a href="#statistics">Statistics</a>
+        <a href="#team">Team</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn" href="devices/"><svg width="20" height="20"><use href="assets/img/icons.svg#download"/></svg>Download</a>
       </nav>
-      <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Open menu"></button>
-
     </div>
   </header>
 
-  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden aria-hidden="true"></div>
-  <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-hidden="true" data-lenis-prevent></nav>
-
-  <div id="whats-new-modal" class="whats-new-modal" aria-hidden="true" role="dialog" aria-labelledby="whats-new-title">
-    <div class="whats-new-modal__backdrop" data-whats-new-close aria-hidden="true"></div>
-    <div class="whats-new-modal__panel" role="document">
-      <div class="whats-new-modal__header">
-        <div class="whats-new-modal__heading">
-          <p class="whats-new-modal__eyebrow">Source Updates</p>
-          <h2 id="whats-new-title" class="whats-new-modal__title">What's New</h2>
-        </div>
-        <button type="button" id="close-modal" class="whats-new-modal__close" aria-label="Close changelog">
-          <i class="bi bi-x-lg" aria-hidden="true"></i>
-        </button>
+  <main class="home" id="main">
+    <section class="hero">
+      <div class="container">
+        <h1>Make your device <span class="rainbow">unique</span></h1>
+        <p>RisingOS is a powerful, customizable, and refined Android experience for people who want more control over their device.</p>
+        <div class="actions"><a class="btn large" href="devices/"><svg width="22" height="22"><use href="assets/img/icons.svg#download"/></svg>Download</a><a class="btn large ghost" href="#features">See what's inside</a></div>
       </div>
-      <div id="changelog-content" class="whats-new-modal__body" data-lenis-prevent>
-        <div class="whats-new-modal__loading">
-          <span class="whats-new-modal__spinner" aria-hidden="true"></span>
-          <p>Loading changelogs…</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <main class="main">
-
-    <!-- Hero Section -->
-    <section id="hero" class="hero section dark-background">
-
-      <div class="hero-interactive-bg" aria-hidden="true">
-        <div class="hero-static-grid"></div>
-        <div class="hero-interactive-overlay"></div>
-      </div>
-
-      <div class="container hero-content">
-        <h2 class="hero-title" aria-label="RisingOS Revived">
-          <span class="hero-title-glow" aria-hidden="true"></span>
-          <span class="hero-title-text">
-            <span class="hero-title-reveal">
-              <span class="hero-title-word hero-title-word--primary">RisingOS</span>
-            </span>
-            <span class="hero-title-reveal">
-              <span class="hero-title-word hero-title-word--accent">Revived</span>
-            </span>
-            <span class="hero-title-scan" aria-hidden="true"></span>
-          </span>
-        </h2>
-        <p class="hero-tagline">
-          <span class="hero-tagline-text">Make your device <span class="hero-tagline-highlight">unique</span></span>
-        </p>
-        <a href="/devices/" class="hero-download-btn">
-          <span class="hero-download-btn__glow" aria-hidden="true"></span>
-          <span class="hero-download-btn__content">
-            <i class="bi bi-download" aria-hidden="true"></i>
-            Download Now
-          </span>
-        </a>
-      </div>
-
-    </section><!-- /Hero Section -->
-
-    <!-- Latest Release Banner -->
-    <section id="latest-release" class="latest-banner section">
-      <div class="container section-layout">
-        <div class="section-intro text-center" data-aos="fade-up">
-          <p class="latest-banner-eyebrow">Now Available</p>
-          <h2 class="section-title"><strong>Latest Release</strong></h2>
-          <div class="header-divider"></div>
-          <p class="section-lead">Experience <span class="text-accent">RisingOS v9</span> — freedom redefined for your device.</p>
-        </div>
-
-        <a
-          href="/devices/"
-          class="latest-banner-showcase"
-          data-aos="zoom-in-up"
-          data-aos-delay="120"
-          aria-label="Download RisingOS v9 builds"
-        >
-          <div class="latest-banner-ambient" aria-hidden="true"></div>
-          <div class="latest-banner-frame">
-            <img
-              src="banner-9.0.png"
-              alt="RisingOS v9 - ἐλευθερία — Make Your Device Unique"
-              class="latest-banner-image"
-              loading="eager"
-            >
-            <div class="latest-banner-shine" aria-hidden="true"></div>
-            <div class="latest-banner-vignette" aria-hidden="true"></div>
-          </div>
-
-          <span class="latest-banner-chip">
-            <span class="latest-banner-chip-dot" aria-hidden="true"></span>
-            New Build · v9.0
-          </span>
-
-          <span class="latest-banner-cta">
-            Explore Builds
-            <i class="bi bi-arrow-right"></i>
-          </span>
-        </a>
+      <div class="phones" aria-hidden="true">
+        <img class="c1" src="assets/img/screenshots/new-settings.webp" alt="">
+        <img class="c2" src="assets/img/screenshots/ss-quicksettings1.png" alt="">
+        <img class="c3" fetchpriority="high" src="assets/img/screenshots/ss-lockscreen.png" alt="">
+        <img class="c4" src="assets/img/screenshots/ss-customization.png" alt="">
+        <img class="c5" src="assets/img/screenshots/ss-quicksettings2.png" alt="">
       </div>
     </section>
 
-    <!-- Screenshot Section -->
-    <section id="screenshot-grid" class="screenshots section">
-      <div class="container section-layout">
-        <div class="section-intro text-center" data-aos="fade-up">
-          <p class="screenshot-eyebrow">Visual Experience</p>
-          <h2 class="section-title"><strong>Screenshots</strong></h2>
-          <div class="header-divider"></div>
-          <p class="section-lead">Explore the refined interface and fluid visuals of <span class="text-accent">RisingOS Revived</span>.</p>
+    <span id="screenshot-grid"></span>
+    <section class="section alt" id="features" data-menu="features">
+      <div class="container">
+        <h2>Yours, from <span class="tint tint-aqua">lock screen</span> to <span style="color:var(--accent-title)">settings</span></h2>
+        <div class="features">
+          <article class="feature"><div><h3>Lock screen and AOD</h3><p>Custom clock fonts, dynamic weather widgets, notification styles, and seamless ambient display transitions.</p></div><img src="assets/img/features/home-lock.webp" alt="RisingOS lock screen with a large custom clock" loading="lazy" width="1300" height="1100"></article>
+          <article class="feature"><div><h3>Quick settings</h3><p>A clean dual-tone tile layout with intuitive brightness control and instant access to system toggles.</p></div><img src="assets/img/features/home-qs.webp" alt="Quick settings panel being edited" loading="lazy" width="1300" height="1100"></article>
+          <article class="feature"><div><h3>Personalize</h3><p>Fine-tune system fonts, icon shapes, status bar styles, Material You color palettes, and custom animations.</p></div><img src="assets/img/features/home-personalize.webp" alt="Personalize page with lock screen, themes, colours and fonts" loading="lazy" width="1300" height="1100"></article>
+          <article class="feature"><div><h3>Settings</h3><p>A categorized layout with instant search, enhanced privacy controls, and battery optimization.</p></div><img src="assets/img/features/home-settings.webp" alt="Settings home with battery and storage" loading="lazy" width="1300" height="1100"></article>
         </div>
+      </div>
+    </section>
+    <div id="new" data-menu="new">
+    <section class="launch">
+      <div class="container">
+        <div>
+          <h2>RisingOS <span style="color:var(--accent-title)">9.1</span></h2>
+          <p class="codename">eiréné, now on Android 17 QPR2</p>
+          <dl id="facts"></dl>
+          <div class="actions"><a class="btn large" href="devices/">Find your device</a></div>
+        </div>
+        <img src="assets/img/screenshots/new-update.webp" alt="System update screen showing RisingOS 9.1" width="573" height="1274">
+      </div>
+    </section>
 
-        <div class="screenshot-showcase" id="screenshotShowcase" data-aos="fade-up" data-aos-delay="100">
-          <!-- Category Filters -->
-          <div class="screenshot-filters-wrap">
-            <div class="screenshot-filters" id="screenshotFilters" role="tablist" aria-label="Filter screenshots by category">
-              <button type="button" class="screenshot-filter is-active" data-filter="all" role="tab" aria-selected="true" aria-controls="screenshotStage">
-                <span>All Screens</span>
-                <span class="screenshot-filter-count">7</span>
-              </button>
-              <button type="button" class="screenshot-filter" data-filter="lock-screen" role="tab" aria-selected="false" aria-controls="screenshotStage">
-                <span>Lock Screen</span>
-                <span class="screenshot-filter-count">1</span>
-              </button>
-              <button type="button" class="screenshot-filter" data-filter="quick-settings" role="tab" aria-selected="false" aria-controls="screenshotStage">
-                <span>Quick Settings</span>
-                <span class="screenshot-filter-count">3</span>
-              </button>
-              <button type="button" class="screenshot-filter" data-filter="system" role="tab" aria-selected="false" aria-controls="screenshotStage">
-                <span>System</span>
-                <span class="screenshot-filter-count">3</span>
-              </button>
-            </div>
-          </div>
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><h2>What's <span class="tint tint-rose">new</span></h2><a class="btn ghost" href="whats-new/">See all</a></div>
+        <div class="features" id="highlights"></div>
+      </div>
+    </section>
+    </div>
 
-          <!-- Main Interactive Stage -->
-          <div class="screenshot-stage" id="screenshotStage">
-            <!-- Left Column: Details & Thumbnails -->
-            <div class="screenshot-details-col">
-              <!-- Active Info Card -->
-              <div class="screenshot-info-card" id="screenshotInfoCard">
-                <div class="screenshot-info-top">
-                  <span class="screenshot-category-badge" id="screenshotCategoryBadge">Lock Screen</span>
-                  <div class="screenshot-counter" aria-label="Slide counter">
-                    <span class="screenshot-counter-current" id="screenshotActiveNum">01</span>
-                    <span class="screenshot-counter-sep">/</span>
-                    <span class="screenshot-counter-total" id="screenshotTotalNum">07</span>
-                  </div>
-                </div>
-
-                <h3 class="screenshot-info-title" id="screenshotHeroTitle">Lock Screen & AOD</h3>
-                <p class="screenshot-info-subtitle" id="screenshotHeroSubtitle">Personalized Always-on Display</p>
-                <p class="screenshot-info-desc" id="screenshotHeroDesc">
-                  Personalize your lock screen with custom clock fonts, dynamic weather widgets, notification styles, and seamless ambient display transitions.
-                </p>
-
-                <div class="screenshot-actions">
-                  <button type="button" class="screenshot-action-btn screenshot-action-btn--zoom" id="screenshotHeroZoom" aria-label="View screenshot full size in lightbox">
-                    <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
-                    <span>View Fullscreen</span>
-                  </button>
-
-                  <div class="screenshot-stepper-btns">
-                    <button type="button" class="screenshot-nav-btn screenshot-nav-btn--prev" id="screenshotPrev" aria-label="Previous screenshot">
-                      <i class="bi bi-chevron-left" aria-hidden="true"></i>
-                    </button>
-                    <button type="button" class="screenshot-nav-btn screenshot-nav-btn--next" id="screenshotNext" aria-label="Next screenshot">
-                      <i class="bi bi-chevron-right" aria-hidden="true"></i>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Interactive Thumbnail Gallery Strip -->
-              <div class="screenshot-thumbnails-section">
-                <div class="screenshot-thumbnails-header">
-                  <span class="screenshot-thumbnails-title">
-                    <i class="bi bi-grid-fill me-2 text-accent"></i>Browse Gallery
-                  </span>
-                  <span class="screenshot-thumbnails-hint">
-                    <i class="bi bi-hand-index-thumb me-1"></i>Tap to select
-                  </span>
-                </div>
-
-                <div class="screenshot-thumbnails-track" id="screenshotThumbnails" role="tablist" aria-label="Screenshot thumbnails">
-                  <!-- Thumbnail 1 -->
-                  <button type="button" class="screenshot-thumb is-active" data-index="0" data-category="lock-screen" role="tab" aria-selected="true" aria-label="Select Lock Screen">
-                    <div class="screenshot-thumb-media">
-                      <img src="assets/img/screenshots/ss-lockscreen.png" alt="Lock Screen thumbnail" width="573" height="1280" loading="lazy" decoding="async">
-                    </div>
-                    <span class="screenshot-thumb-label">Lock Screen</span>
-                  </button>
-
-                  <!-- Thumbnail 2 -->
-                  <button type="button" class="screenshot-thumb" data-index="1" data-category="quick-settings" role="tab" aria-selected="false" aria-label="Select Quick Settings Panel">
-                    <div class="screenshot-thumb-media">
-                      <img src="assets/img/screenshots/ss-quicksettings1.png" alt="Quick Settings Panel thumbnail" width="573" height="1280" loading="lazy" decoding="async">
-                    </div>
-                    <span class="screenshot-thumb-label">Quick Settings</span>
-                  </button>
-
-                  <!-- Thumbnail 3 -->
-                  <button type="button" class="screenshot-thumb" data-index="2" data-category="quick-settings" role="tab" aria-selected="false" aria-label="Select Media & QS">
-                    <div class="screenshot-thumb-media">
-                      <img src="assets/img/screenshots/ss-quicksettings2.png" alt="Media & QS thumbnail" width="573" height="1280" loading="lazy" decoding="async">
-                    </div>
-                    <span class="screenshot-thumb-label">Media & QS</span>
-                  </button>
-
-                  <!-- Thumbnail 4 -->
-                  <button type="button" class="screenshot-thumb" data-index="3" data-category="quick-settings" role="tab" aria-selected="false" aria-label="Select Quick Toggles">
-                    <div class="screenshot-thumb-media">
-                      <img src="assets/img/screenshots/ss-quicksettings3.png" alt="Quick Toggles thumbnail" width="573" height="1280" loading="lazy" decoding="async">
-                    </div>
-                    <span class="screenshot-thumb-label">Quick Toggles</span>
-                  </button>
-
-                  <!-- Thumbnail 5 -->
-                  <button type="button" class="screenshot-thumb" data-index="4" data-category="system" role="tab" aria-selected="false" aria-label="Select Customization">
-                    <div class="screenshot-thumb-media">
-                      <img src="assets/img/screenshots/ss-customization.png" alt="Customization thumbnail" width="573" height="1280" loading="lazy" decoding="async">
-                    </div>
-                    <span class="screenshot-thumb-label">Customization</span>
-                  </button>
-
-                  <!-- Thumbnail 6 -->
-                  <button type="button" class="screenshot-thumb" data-index="5" data-category="system" role="tab" aria-selected="false" aria-label="Select About Device">
-                    <div class="screenshot-thumb-media">
-                      <img src="assets/img/screenshots/ss-about.png" alt="About Device thumbnail" width="573" height="1280" loading="lazy" decoding="async">
-                    </div>
-                    <span class="screenshot-thumb-label">About Device</span>
-                  </button>
-
-                  <!-- Thumbnail 7 -->
-                  <button type="button" class="screenshot-thumb" data-index="6" data-category="system" role="tab" aria-selected="false" aria-label="Select Settings">
-                    <div class="screenshot-thumb-media">
-                      <img src="assets/img/screenshots/ss-settings.png" alt="Settings thumbnail" width="573" height="1280" loading="lazy" decoding="async">
-                    </div>
-                    <span class="screenshot-thumb-label">Settings</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right Column: Flagship Phone Mockup -->
-            <div class="screenshot-phone-col">
-              <div class="screenshot-device-stage" id="screenshotDeviceStage">
-                <!-- Ambient Backlight Aura -->
-                <div class="screenshot-device-aura" aria-hidden="true"></div>
-
-                <!-- Hardware Device Mockup -->
-                <div class="screenshot-device" id="screenshotDevice" role="button" tabindex="0" aria-label="Lock Screen screenshot — click to open high resolution viewer">
-                  <!-- Side Hardware Buttons -->
-                  <div class="screenshot-device-buttons" aria-hidden="true">
-                    <span class="device-btn-volume-up"></span>
-                    <span class="device-btn-volume-down"></span>
-                    <span class="device-btn-power"></span>
-                  </div>
-
-                  <!-- Phone Outer Bezel -->
-                  <div class="screenshot-device-bezel">
-                    <!-- Top Speaker Slit & Front Camera Cutout -->
-                    <div class="screenshot-device-speaker" aria-hidden="true"></div>
-                    <div class="screenshot-device-camera" aria-hidden="true">
-                      <span class="device-camera-lens"></span>
-                    </div>
-
-                    <!-- Screen Viewport -->
-                    <div class="screenshot-device-screen">
-                      <img
-                        id="screenshotHeroImage"
-                        class="screenshot-screen-image is-shown"
-                        src="assets/img/screenshots/ss-lockscreen.png"
-                        alt="Lock Screen & AOD — RisingOS Revived screenshot"
-                        width="573"
-                        height="1280"
-                        decoding="async"
-                      >
-
-                      <!-- Glass Gloss Reflection -->
-                      <div class="screenshot-device-glare" aria-hidden="true"></div>
-
-                      <!-- Inspect Pill -->
-                      <div class="screenshot-device-expand-hint" aria-hidden="true">
-                        <i class="bi bi-arrows-fullscreen"></i>
-                        <span>Click to Enlarge</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Floating Touch Navigation Arrows for Phone Frame -->
-                  <button type="button" class="screenshot-phone-nav screenshot-phone-nav--prev" id="screenshotPhonePrev" aria-label="Previous screenshot">
-                    <i class="bi bi-chevron-left" aria-hidden="true"></i>
-                  </button>
-                  <button type="button" class="screenshot-phone-nav screenshot-phone-nav--next" id="screenshotPhoneNext" aria-label="Next screenshot">
-                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
-                  </button>
-                </div>
-
-                <div class="screenshot-device-footer-hint">
-                  <span class="screenshot-swipe-tip d-md-none"><i class="bi bi-arrow-left-right me-1"></i>Swipe phone to browse</span>
-                  <span class="screenshot-tilt-tip d-none d-lg-inline"><i class="bi bi-cursor me-1"></i>Click screen to zoom in full resolution</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- GLightbox Gallery Trigger Links -->
-          <div class="visually-hidden" id="screenshotLightboxGallery">
-            <a href="assets/img/screenshots/ss-lockscreen.png" class="glightbox" data-gallery="rising-screenshots" data-title="Lock Screen & AOD" data-description="Personalize your lock screen with custom clock fonts, dynamic weather widgets, notification styles, and seamless ambient display transitions." aria-label="Open Lock Screen screenshot full size"></a>
-            <a href="assets/img/screenshots/ss-quicksettings1.png" class="glightbox" data-gallery="rising-screenshots" data-title="Quick Settings Panel" data-description="A clean dual-tone QS tile layout with intuitive brightness control, haptic slider feedback, and instant access to system toggles." aria-label="Open Quick Settings Panel screenshot full size"></a>
-            <a href="assets/img/screenshots/ss-quicksettings2.png" class="glightbox" data-gallery="rising-screenshots" data-title="Media Player & Expanded QS" data-description="Seamless media player card featuring live waveform animations, audio output switching, and smart notification grouping." aria-label="Open Media Player & Expanded QS screenshot full size"></a>
-            <a href="assets/img/screenshots/ss-quicksettings3.png" class="glightbox" data-gallery="rising-screenshots" data-title="Quick Toggles & Power" data-description="Quick access to refresh rate toggles, performance modes, network configurations, and advanced reboot options." aria-label="Open Quick Toggles & Power screenshot full size"></a>
-            <a href="assets/img/screenshots/ss-customization.png" class="glightbox" data-gallery="rising-screenshots" data-title="RisingUI Customization Hub" data-description="Fine-tune system fonts, icon shapes, status bar styles, dynamic Material You color palettes, and custom animations." aria-label="Open Customization screenshot full size"></a>
-            <a href="assets/img/screenshots/ss-about.png" class="glightbox" data-gallery="rising-screenshots" data-title="About Phone & Specs" data-description="Comprehensive device specs, Android 15/14 base details, kernel parameters, and official maintainer credits." aria-label="Open About Phone screenshot full size"></a>
-            <a href="assets/img/screenshots/ss-settings.png" class="glightbox" data-gallery="rising-screenshots" data-title="Settings Dashboard" data-description="Modern categorized settings layout with instant search indexing, enhanced privacy controls, and battery optimization." aria-label="Open Settings screenshot full size"></a>
-          </div>
+    <section class="section alt" id="statistics" data-menu="statistics">
+      <div class="container">
+        <h2 id="stats-title">Downloads and counting</h2>
+        <p class="lead">SourceForge totals since February 2025.</p>
+        <div id="stats"></div>
+        <div class="awards">
+          <a class="sf-logo" href="https://sourceforge.net/projects/risingos-revived/"><i><svg width="38" height="38"><use href="assets/img/icons.svg#sourceforge"/></svg></i><span><b>SourceForge</b>Six awards for RisingOS</span></a>
+          <ul>
+            <li><i style="--badge:#ff8080"><svg width="24" height="24"><use href="assets/img/icons.svg#heart"/></svg></i>Users love us</li>
+            <li><i style="--badge:#ffc94a"><svg width="24" height="24"><use href="assets/img/icons.svg#star"/></svg></i>Rising star</li>
+            <li><i style="--badge:#6cb6ff"><svg width="24" height="24"><use href="assets/img/icons.svg#medal"/></svg></i>SourceForge favorite</li>
+            <li><i style="--badge:#3ddc84"><svg width="24" height="24"><use href="assets/img/icons.svg#group"/></svg></i>Community choice</li>
+            <li><i style="--badge:#ffa04d"><svg width="24" height="24"><use href="assets/img/icons.svg#crown"/></svg></i>Community leader</li>
+            <li><i style="--badge:#45d6de"><svg width="24" height="24"><use href="assets/img/icons.svg#code"/></svg></i>Open source excellence</li>
+          </ul>
         </div>
       </div>
     </section>
 
-   <!-- Statistics Section -->
-   <section id="statistics" class="statistics section">
-     <div class="container section-layout">
-      <div class="section-intro text-center">
-        <h1 class="section-title"><strong>Statistics</strong></h1>
-        <div class="header-divider"></div>
-        <p class="section-lead"><strong>Live SourceForge download totals and 9.x analytics.</strong></p>
-      </div>
-
-       <div class="download-stats-panel">
-         <div class="download-stats-header">
-           <h3 class="download-stats-title">Download Stats</h3>
-           <p class="download-stats-subtitle">SourceForge totals since February 2025</p>
-         </div>
-         <div id="downloadStatsContent" class="download-stats-content">
-           <div class="download-stats-loading">
-             <div class="download-stats-spinner" aria-hidden="true"></div>
-             <span>Loading download statistics…</span>
-           </div>
-         </div>
-       </div>
-
-       <div class="charts-section">
-         <button class="charts-toggle-btn" type="button" id="toggleGraphs" aria-expanded="false" aria-controls="graphCollapse">
-           <i class="bi bi-graph-up-arrow"></i>
-           <span>Show 9.x Analytics</span>
-           <i class="bi bi-chevron-down charts-toggle-chevron"></i>
-         </button>
-
-         <div id="graphCollapse" class="charts-panel" aria-hidden="true">
-           <div class="charts-grid">
-             <article class="chart-card chart-card-wide">
-               <header class="chart-card-header">
-                 <div>
-                   <p class="chart-card-eyebrow">9.x Trend</p>
-                   <h4 class="chart-card-title">Monthly Downloads</h4>
-                 </div>
-                 <i class="bi bi-graph-up chart-card-icon" aria-hidden="true"></i>
-               </header>
-               <div class="chart-canvas-wrap chart-canvas-wrap-tall">
-                 <canvas id="lineChart"></canvas>
-               </div>
-             </article>
-
-             <article class="chart-card">
-               <header class="chart-card-header">
-                 <div>
-                   <p class="chart-card-eyebrow">9.x Audience</p>
-                   <h4 class="chart-card-title">Operating System</h4>
-                 </div>
-                 <i class="bi bi-pie-chart chart-card-icon" aria-hidden="true"></i>
-               </header>
-               <div class="chart-canvas-wrap">
-                 <canvas id="pieChart"></canvas>
-               </div>
-             </article>
-
-             <article class="chart-card">
-               <header class="chart-card-header">
-                 <div>
-                   <p class="chart-card-eyebrow">9.x Reach</p>
-                   <h4 class="chart-card-title">Top Countries</h4>
-                 </div>
-                 <i class="bi bi-globe2 chart-card-icon" aria-hidden="true"></i>
-               </header>
-               <div class="chart-canvas-wrap chart-canvas-wrap-tall">
-                 <canvas id="barChart"></canvas>
-               </div>
-             </article>
-           </div>
-         </div>
-       </div>
-
-       <div class="badge-container">
-        <!-- Begin SF Tag -->
-        <div class="sf-root" data-id="3846893" data-badge="oss-users-love-us-black" style="width:125px; margin: 0 10px;">
-            <a href="https://sourceforge.net/projects/risingos-revived/" target="_blank">RisingOS-Revived</a>
+    <section class="section" id="team" data-menu="team">
+      <div class="container">
+        <h2>The <span style="color:var(--amber)">people</span> behind it</h2>
+        <div id="people">
+          <div class="core" id="core"></div>
+          <h3 data-fill="maintainers">Device maintainers</h3>
+          <div class="maintainers" id="maintainers"></div>
         </div>
-        <script>
-            (function () {
-                var sc = document.createElement('script');
-                sc.async = true;
-                sc.src = 'https://b.sf-syn.com/badge_js?sf_id=3846893';
-                var p = document.getElementsByTagName('script')[0];
-                p.parentNode.insertBefore(sc, p);
-            })();
-        </script>
-        <!-- End SF Tag -->
-        
-        <!-- Begin SF Tag -->
-        <div class="sf-root" data-id="3846893" data-badge="oss-rising-star-black" data-metadata="achievement=oss-rising-star" style="width:125px; margin: 0 10px;">
-            <a href="https://sourceforge.net/projects/risingos-revived/" target="_blank">RisingOS-Revived</a>
-        </div>
-        <script>
-            (function () {
-                var sc = document.createElement('script');
-                sc.async = true;
-                sc.src = 'https://b.sf-syn.com/badge_js?sf_id=3846893';
-                var p = document.getElementsByTagName('script')[0];
-                p.parentNode.insertBefore(sc, p);
-            })();
-        </script>
-        <!-- End SF Tag -->
-        
-        <!-- Begin SF Tag -->
-        <div class="sf-root" data-id="3846893" data-badge="oss-sf-favorite-black" data-metadata="achievement=oss-sf-favorite" style="width:125px; margin: 0 10px;">
-            <a href="https://sourceforge.net/projects/risingos-revived/" target="_blank">RisingOS-Revived</a>
-        </div>
-        <script>
-            (function () {
-                var sc = document.createElement('script');
-                sc.async = true;
-                sc.src = 'https://b.sf-syn.com/badge_js?sf_id=3846893';
-                var p = document.getElementsByTagName('script')[0];
-                p.parentNode.insertBefore(sc, p);
-            })();
-        </script>
-        <!-- End SF Tag -->
-        
-        <!-- Begin SF Tag -->
-        <div class="sf-root" data-id="3846893" data-badge="oss-community-choice-black" data-metadata="achievement=oss-community-choice" style="width:125px; margin: 0 10px;">
-            <a href="https://sourceforge.net/projects/risingos-revived/" target="_blank">RisingOS-Revived</a>
-        </div>
-        <script>
-            (function () {
-                var sc = document.createElement('script');
-                sc.async = true;
-                sc.src = 'https://b.sf-syn.com/badge_js?sf_id=3846893';
-                var p = document.getElementsByTagName('script')[0];
-                p.parentNode.insertBefore(sc, p);
-            })();
-        </script>
-        <!-- End SF Tag -->
-         <!-- Begin  Tag -->
-      <div class="sf-root" data-id="3846893" data-badge="oss-community-leader-black" data-metadata="achievement=oss-community-leader" style="width:125px">
-        <a href="https://sourceforge.net/projects/risingos-revived/" target="_blank">RisingOS-Revived</a>
+        <div class="invite"><div><h3>Your device isn't here?</h3><p>Bring RisingOS to it and join the team.</p></div><a class="btn ghost" href="https://github.com/RisingOS-Revived/official_devices/issues/new?template=form.md" aria-label="Apply for maintainership">Apply</a></div>
       </div>
-      <script>(function () {var sc=document.createElement('script');sc.async=true;sc.src='https://b.sf-syn.com/badge_js?sf_id=3846893';var p=document.getElementsByTagName('script')[0];p.parentNode.insertBefore(sc, p);})();
-      </script>
-      <!-- End  Tag -->
-       <!-- Begin  Tag -->
-      <div class="sf-root" data-id="3846893" data-badge="oss-open-source-excellence-black" data-metadata="achievement=oss-open-source-excellence" style="width:125px">
-        <a href="https://sourceforge.net/projects/risingos-revived/" target="_blank">RisingOS-Revived</a>
-      </div>
-      <script>(function () {var sc=document.createElement('script');sc.async=true;sc.src='https://b.sf-syn.com/badge_js?sf_id=3846893';var p=document.getElementsByTagName('script')[0];p.parentNode.insertBefore(sc, p);})();
-      </script>
-      <!-- End  Tag -->
-    </div>
-  </div>
-</section>
+    </section>
 
-  <section id="faq" class="faq section">
-    <div class="container section-layout faq-layout">
-      <div class="section-intro text-center" data-aos="fade-up">
-        <h1 class="section-title"><strong>Frequently Asked Questions</strong></h1>
-        <div class="header-divider"></div>
-        <p class="section-lead"><strong>Quick answers about RisingOS Revived.</strong></p>
-      </div>
-
-      <div class="faq-panel" data-aos="fade-up" data-aos-delay="100">
-        <div class="accordion faq-accordion" id="faqAccordion">
-          <div class="accordion-item faq-accordion-item">
-            <h3 class="accordion-header">
-              <button class="accordion-button faq-accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
-                <i class="bi bi-phone"></i>
-                What is RisingOS Revived?
-              </button>
-            </h3>
-            <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
-              <div class="accordion-body faq-accordion-body">
-                RisingOS Revived is a custom ROM that offers a powerful, customizable, and refined Android experience built for enthusiasts who want more control over their device.
-              </div>
-            </div>
-          </div>
-
-          <div class="accordion-item faq-accordion-item">
-            <h3 class="accordion-header">
-              <button class="accordion-button faq-accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
-                <i class="bi bi-download"></i>
-                How can I install RisingOS Revived?
-              </button>
-            </h3>
-            <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-              <div class="accordion-body faq-accordion-body">
-                Download the ROM for your device from our website, then follow the official installation guide for your specific model and recovery environment.
-              </div>
-            </div>
-          </div>
-
-          <div class="accordion-item faq-accordion-item">
-            <h3 class="accordion-header">
-              <button class="accordion-button faq-accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
-                <i class="bi bi-shield-check"></i>
-                Is RisingOS Revived safe to use?
-              </button>
-            </h3>
-            <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-              <div class="accordion-body faq-accordion-body">
-                Yes. RisingOS Revived is developed with stability and security in mind, delivering a smooth daily-driver experience while staying actively maintained.
-              </div>
-            </div>
-          </div>
+    <section class="section alt" id="faq" data-menu="faq">
+      <div class="container questions">
+        <h2>Frequently asked <span class="tint tint-aqua">questions</span></h2>
+        <div>
+          <details open><summary>What is RisingOS?</summary><p>RisingOS is a custom ROM that offers a powerful, customizable, and refined Android experience built for enthusiasts who want more control over their device.</p></details>
+          <details><summary>How can I install RisingOS?</summary><p>Download the ROM for your device from our website, then follow the official installation guide for your specific model and recovery environment.</p></details>
+          <details><summary>Is RisingOS safe to use?</summary><p>Yes. RisingOS is developed with stability and security in mind, delivering a smooth daily-driver experience while staying actively maintained.</p></details>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-
-  <section id="team" class="team section">
-    <div class="container section-layout">
-      <div class="section-intro text-center">
-        <h1 class="section-title"><strong>Core Members</strong></h1>
-        <div class="header-divider"></div>
-        <p class="section-lead"><strong>Meet the people building and maintaining RisingOS Revived.</strong></p>
+    <section class="section" data-menu="">
+      <div class="container">
+        <div class="section-head"><h2><span style="color:var(--accent-title)">Download</span></h2><a class="btn ghost" href="devices/" data-fill="devices">All devices</a></div>
+        <div class="grid" id="recent"></div>
       </div>
-      <div class="team-directory">
-        <section class="team-group" aria-labelledby="core-team-heading">
-          <div class="team-group-heading">
-            <div>
-              <p class="team-group-kicker">Leadership &amp; development</p>
-              <h2 class="team-group-title" id="core-team-heading">Core team</h2>
-            </div>
-            <span class="team-count" id="core-team-count">Loading…</span>
-          </div>
-          <div class="team-grid" id="team-container">
-            <div class="team-loading">
-              <div class="download-stats-spinner" aria-hidden="true"></div>
-              <span>Loading core team…</span>
-            </div>
-          </div>
-        </section>
+    </section>
 
-        <section class="team-group team-group--maintainers" aria-labelledby="maintainers-heading">
-          <div class="team-group-heading">
-            <div>
-              <p class="team-group-kicker">Official devices</p>
-              <h2 class="team-group-title" id="maintainers-heading">Device maintainers</h2>
-            </div>
-            <span class="team-count" id="maintainer-count">Loading…</span>
-          </div>
-          <div class="team-grid team-grid--maintainers" id="maintainers-container">
-            <div class="team-loading">
-              <div class="download-stats-spinner" aria-hidden="true"></div>
-              <span>Loading maintainers…</span>
-            </div>
-          </div>
-        </section>
-      </div>
-    </div>
-  </section>
   </main>
 
-  <footer id="footer" class="footer dark-background" aria-label="Site footer">
+  <dialog id="profile" aria-labelledby="profile-name"></dialog>
+
+  <footer class="footer">
     <div class="container">
-      <div class="row g-4 align-items-center text-center text-md-start">
-        <div class="col-md-8">
-          <div class="d-flex flex-column flex-md-row align-items-center align-items-md-start gap-3">
-            <img src="assets/img/risingOS_logo.png" width="48" height="48" alt="RisingOS Revived logo">
-            <div>
-              <h3 class="sitename mb-2" style="font-size: 1.5rem;">RisingOS Revived</h3>
-              <p class="mb-0" style="font-style: normal; line-height: 1.65;">A refined Android experience built around performance, customization, and stability.</p>
-            </div>
-          </div>
+      <div class="footer-top">
+        <div>
+          <p class="logo"><svg width="34" height="40"><use href="assets/img/icons.svg#logo"/></svg>RisingOS</p>
+          <p class="lead">A refined Android experience built around performance, customization, and stability.</p>
         </div>
-        <div class="col-md-4">
-          <div class="social-links d-flex justify-content-center justify-content-md-end mb-0">
-            <a href="https://t.me/RisingOSRevived" aria-label="Join RisingOS Revived on Telegram" target="_blank" rel="noopener noreferrer"><i class="bi bi-telegram"></i></a>
-          </div>
-        </div>
+        <nav aria-label="Links">
+          <a href="https://t.me/RisingOSRevived"><svg width="22" height="22"><use href="assets/img/icons.svg#telegram"/></svg>Telegram</a>
+          <a href="https://github.com/RisingOS-Revived"><svg width="22" height="22"><use href="assets/img/icons.svg#github"/></svg>GitHub</a>
+          <a href="https://sourceforge.net/projects/risingos-revived/files/"><svg width="22" height="22"><use href="assets/img/icons.svg#sourceforge"/></svg>SourceForge</a>
+        </nav>
       </div>
-      <div class="copyright d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 mt-4 pt-3">
-        <span>&copy; 2026 RisingOS Revived. All rights reserved.</span>
-        <span class="small">Built for the Android community.</span>
-      </div>
+      <nav class="legal-links" aria-label="Legal"><a href="privacy/">Privacy Policy</a><a href="terms/">Terms of Use</a></nav>
+      <p class="copyright">© 2026 RisingOS. Built for the Android community.</p>
     </div>
   </footer>
 
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Preloader -->
-  <div id="preloader"></div>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="assets/vendor/lenis/lenis.min.js"></script>
-
-  <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
-
-  <!-- RisingOS Revived JS File -->
   <script src="assets/js/rising.js"></script>
-
 </body>
-
 </html>
