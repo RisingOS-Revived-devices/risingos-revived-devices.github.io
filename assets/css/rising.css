@@ -717,8 +717,8 @@ h3 {
 
 .core {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
   margin: 28px 0 40px;
 }
 
@@ -727,19 +727,20 @@ h3 {
   isolation: isolate;
   overflow: hidden;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 16px;
+  align-items: center;
+  gap: 10px;
+  min-height: 76px;
+  padding: 11px 12px;
   border-radius: 26px;
   background: var(--card);
   text-align: left;
 }
 
 .core img:not(.glow) {
-  width: 60px;
-  height: 60px;
-  border-radius: 20px;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
   object-fit: cover;
 }
 
@@ -755,17 +756,50 @@ h3 {
 }
 
 .core span {
-  font-size: 15px;
-  line-height: 1.35;
+  font-size: 13px;
+  line-height: 1.3;
   color: #d0d0d0;
 }
 
 .core b {
   display: block;
   font-weight: 600;
-  font-size: 18px;
+  font-size: 15px;
   line-height: 1.25;
   color: var(--text);
+}
+
+@media(max-width:879px) {
+  .core .glow {
+    object-fit: fill;
+  }
+  .core button:first-child {
+    grid-column: 1/-1;
+    gap: 14px;
+  }
+  .core button:first-child img:not(.glow) {
+    width: 52px;
+    height: 52px;
+    border-radius: 18px;
+  }
+  .core button:first-child span {
+    font-size: 14px;
+  }
+  .core button:first-child b {
+    font-size: 18px;
+  }
+}
+
+@media(max-width:389px) {
+  .core button:not(:first-child) {
+    gap: 8px;
+    padding: 10px 9px;
+  }
+  .core button:not(:first-child) img:not(.glow) {
+    width: 38px;
+    height: 38px;
+    border-radius: 13px;
+  }
 }
 
 .maintainers {
@@ -1752,9 +1786,6 @@ a.logo:active::before {
   .maintainers {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
-  .core {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }
 
 @media(min-width:880px) {
@@ -1929,18 +1960,18 @@ a.logo:active::before {
     height: 30px;
   }
   .core {
-    gap: 20px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
     margin: 52px 0 56px;
   }
   .core button {
-    flex-direction: row;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 18px;
     padding: 22px;
     border-radius: 32px;
   }
   .core img:not(.glow) {
-    flex: none;
     width: 76px;
     height: 76px;
     border-radius: 26px;
