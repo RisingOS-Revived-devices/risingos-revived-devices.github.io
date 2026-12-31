@@ -182,7 +182,7 @@
   window.Rising = {ROOT, RAW, SF, $, $$, esc, num, icon, safeUrl, day, parseVersion, load, byNewest, devicePhoto, avatar, versionTag, deviceCard, loadDevices, reveal, settle, whenIdle};
 
   /* What's new */
-  const HOME_FEATURES = ['New Settings home', 'Stock Quick Settings', 'One UI Split Quick Settings'];
+  const HOME_FEATURES = ['Krypton', 'New Settings home', 'Stock Quick Settings', 'One UI Split Quick Settings'];
   const feature = (item, size) => {
     const src = themed(ROOT + item.image);
     const picture = item.size === 'wide'

@@ -6,6 +6,12 @@
     "banner": "banner-9.1.png",
     "screens": [
       {
+        "title": "Krypton",
+        "text": "A private vault for your passwords, cards, IDs and documents.",
+        "image": "assets/img/features/krypton-wide.webp",
+        "size": "wide"
+      },
+      {
         "title": "One UI Split Quick Settings",
         "text": "Notifications on the left side, One UI Quick Settings on the right.",
         "image": "assets/img/features/qs-oneui-split-wide.webp",
